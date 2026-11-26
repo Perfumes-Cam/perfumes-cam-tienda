@@ -268,7 +268,36 @@ function render() {
     </article>
   `).join("") || "<p>No se encontraron productos.</p>";
 }
+// =====================================
+// MOSTRAR DECANTS
+// =====================================
 
+function renderDecants() {
+  const decantsEl = document.getElementById("decants");
+
+  decantsEl.innerHTML = decants.map(d => `
+    <article class="card">
+      <div class="photo">DECANTS<br><small>Perfumes Cam</small></div>
+
+      <div class="info">
+        <div class="cat">DECANT</div>
+        <div class="name">${escapeHtml(d.name)}</div>
+        <div class="brand">${escapeHtml(d.brand || "")}</div>
+
+        <select id="size-${d.id}">
+          <option value="price_3ml">3 ml - $${d.price_3ml}</option>
+          <option value="price_5ml">5 ml - $${d.price_5ml}</option>
+          <option value="price_10ml">10 ml - $${d.price_10ml}</option>
+          <option value="price_10ml_premium">10 ml Premium - $${d.price_10ml_premium}</option>
+        </select>
+
+        <button onclick="addDecant(${d.id})">
+          Agregar al carrito
+        </button>
+      </div>
+    </article>
+  `).join("") || "<p>No hay decants disponibles.</p>";
+}
 // =====================================
 // SEGURIDAD DE TEXTO HTML
 // =====================================
