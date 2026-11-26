@@ -207,7 +207,28 @@ async function loadProducts() {
 
   render();
 }
+// =====================================
+// CARGAR DECANTS DESDE SUPABASE
+// =====================================
 
+async function loadDecants() {
+  const decantsEl = document.getElementById("decants");
+
+  const { data, error } = await db
+    .from("decants")
+    .select("*")
+    .eq("active", true)
+    .order("name", { ascending: true });
+
+  if (error) {
+    console.error("Error cargando decants:", error);
+    decantsEl.innerHTML = "<p>No fue posible cargar los decants.</p>";
+    return;
+  }
+
+  decants = data || [];
+  renderDecants();
+}
 // =====================================
 // MOSTRAR PRODUCTOS
 // =====================================
