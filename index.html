@@ -316,9 +316,41 @@ function escapeHtml(s) {
 // CARRITO DE COMPRAS
 // =====================================
 
+let decantCart = {};
+
 function add(id) {
   cart[id] = (cart[id] || 0) + 1;
   updateCount();
+}
+
+function addDecant(id) {
+  const d = decants.find(x => x.id === id);
+  const size = document.getElementById(`size-${id}`).value;
+  const key = `${id}-${size}`;
+
+  if (!d) return;
+
+  if (!decantCart[key]) {
+    decantCart[key] = {
+      id: d.id,
+      name: d.name,
+      brand: d.brand || "",
+      size: size,
+      sizeName: {
+        price_3ml: "3 ml",
+        price_5ml: "5 ml",
+        price_10ml: "10 ml",
+        price_10ml_premium: "10 ml Premium"
+      }[size],
+      price: Number(d[size])
+    };
+  }
+
+  decantCart[key].quantity =
+    (decantCart[key].quantity || 0) + 1;
+
+  updateCount();
+  alert("Decant agregado al carrito.");
 }
 
 function updateCount() {
