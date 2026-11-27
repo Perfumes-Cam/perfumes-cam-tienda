@@ -439,18 +439,25 @@ function change(id, n) {
 
 function sendOrder() {
   const chosen = products.filter(p => cart[p.id]);
+  const chosenDecants = Object.values(decantCart);
 
-  if (!chosen.length) {
+  if (!chosen.length && !chosenDecants.length) {
     alert("Agrega productos al carrito.");
     return;
   }
 
+  const perfumeMessage = chosen.map(p =>
+    `• ${p.name} x${cart[p.id]} — ${price(p)}`
+  );
+
+  const decantMessage = chosenDecants.map(d =>
+    `• Decant ${d.name} (${d.sizeName}) x${d.quantity} — $${d.price * d.quantity} MXN`
+  );
+
   const msg =
     "Hola, Perfumes Cam.\n" +
     "Quiero hacer este pedido:\n\n" +
-    chosen.map(p =>
-      `• ${p.name} x${cart[p.id]} — ${price(p)}`
-    ).join("\n") +
+    [...perfumeMessage, ...decantMessage].join("\n") +
     "\n\nNombre: " +
     (document.getElementById("customer").value || "No indicado") +
     "\nZona de entrega: " +
