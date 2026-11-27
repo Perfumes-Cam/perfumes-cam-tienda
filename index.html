@@ -354,7 +354,13 @@ function addDecant(id) {
 }
 
 function updateCount() {
-  count.textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+  const perfumesCount = Object.values(cart)
+    .reduce((a, b) => a + b, 0);
+
+  const decantsCount = Object.values(decantCart)
+    .reduce((a, b) => a + b.quantity, 0);
+
+  count.textContent = perfumesCount + decantsCount;
 }
 
 function openCart() {
