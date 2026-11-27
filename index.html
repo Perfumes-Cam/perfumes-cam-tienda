@@ -373,7 +373,7 @@ function closeCart() {
 }
 
 function showCart() {
-  cartitems.innerHTML = products
+  const perfumeItems = products
     .filter(p => cart[p.id])
     .map(p => `
       <div class="item">
@@ -381,14 +381,45 @@ function showCart() {
           <b>${escapeHtml(p.name)}</b><br>
           <small>${price(p)}</small>
         </div>
-
         <div class="qty">
           <button onclick="change(${p.id},-1)">−</button>
           ${cart[p.id]}
           <button onclick="change(${p.id},1)">+</button>
         </div>
       </div>
-    `).join("") || "<p>Tu carrito está vacío.</p>";
+    `).join("");
+
+  const decantItems = Object.entries(decantCart)
+    .map(([key, d]) => `
+      <div class="item">
+        <div>
+          <b>${escapeHtml(d.name)}</b><br>
+          <small>${escapeHtml(d.sizeName)} — $${d.price} MXN</small>
+        </div>
+        <div class="qty">
+          <button onclick="changeDecant('${key}',-1)">−</button>
+          ${d.quantity}
+          <button onclick="changeDecant('${key}',1)">+</button>
+        </div>
+      </div>
+    `).join("");
+
+  cartitems.innerHTML =
+    perfumeItems + decantItems ||
+    "<p>Tu carrito está vacío.</p>";
+}
+
+function changeDecant(key, amount) {
+  if (!decantCart[key]) return;
+
+  decantCart[key].quantity += amount;
+
+  if (decantCart[key].quantity <= 0) {
+    delete decantCart[key];
+  }
+
+  updateCount();
+  showCart();
 }
 
 function change(id, n) {
