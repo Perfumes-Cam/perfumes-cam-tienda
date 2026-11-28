@@ -272,32 +272,48 @@ function render() {
 // MOSTRAR DECANTS
 // =====================================
 
+
 function renderDecants() {
   const decantsEl = document.getElementById("decants");
 
-  decantsEl.innerHTML = decants.map(d => `
-    <article class="card">
-      <div class="photo">DECANTS<br><small>Perfumes Cam</small></div>
+  decantsEl.innerHTML = decants.map(d => {
+    const photoUrl = d.image_path
+      ? db.storage.from("productos").getPublicUrl(d.image_path).data.publicUrl
+      : "";
 
-      <div class="info">
-        <div class="cat">DECANT</div>
-        <div class="name">${escapeHtml(d.name)}</div>
-        <div class="brand">${escapeHtml(d.brand || "")}</div>
+    return `
+      <article class="card">
+        <div class="photo">
+          ${photoUrl
+            ? `<img src="${escapeHtml(photoUrl)}"
+                    alt="${escapeHtml(d.name)}"
+                    style="width:100%;height:100%;object-fit:contain;"
+                    onerror="this.style.display='none'">`
+            : `DECANTS<br><small>Perfumes Cam</small>`
+          }
+        </div>
 
-        <select id="size-${d.id}">
-          <option value="price_3ml">3 ml - $${d.price_3ml}</option>
-          <option value="price_5ml">5 ml - $${d.price_5ml}</option>
-          <option value="price_10ml">10 ml - $${d.price_10ml}</option>
-          <option value="price_10ml_premium">10 ml Premium - $${d.price_10ml_premium}</option>
-        </select>
+        <div class="info">
+          <div class="cat">DECANT</div>
+          <div class="name">${escapeHtml(d.name)}</div>
+          <div class="brand">${escapeHtml(d.brand || "")}</div>
 
-        <button onclick="addDecant(${d.id})">
-          Agregar al carrito
-        </button>
-      </div>
-    </article>
-  `).join("") || "<p>No hay decants disponibles.</p>";
+          <select id="size-${d.id}">
+            <option value="price_3ml">3 ml - $${d.price_3ml}</option>
+            <option value="price_5ml">5 ml - $${d.price_5ml}</option>
+            <option value="price_10ml">10 ml - $${d.price_10ml}</option>
+            <option value="price_10ml_premium">10 ml Premium - $${d.price_10ml_premium}</option>
+          </select>
+
+          <button onclick="addDecant(${d.id})">
+            Agregar al carrito
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("") || "<p>No hay decants disponibles.</p>";
 }
+
 // =====================================
 // SEGURIDAD DE TEXTO HTML
 // =====================================
