@@ -230,15 +230,25 @@ async function loadProducts() {
     return;
   }
 
-  products = data.map(p => {
-  image: imageUrl,
-available: p.available !== false
-
-    if (p.image_path) {
-      imageUrl = db.storage
+  products = (data || []).map(p => {
+  const imageUrl = p.image_path
+    ? db.storage
         .from(BUCKET_NAME)
-        .getPublicUrl(p.image_path).data.publicUrl;
-    }
+        .getPublicUrl(p.image_path).data.publicUrl
+    : "";
+
+  return {
+    id: p.id,
+    name: p.name,
+    brand: p.brand || "",
+    cat: p.category,
+    price: p.price,
+    image: imageUrl,
+    available: p.available !== false
+  };
+});
+
+render();
 
     return {
       id: p.id,
@@ -438,13 +448,6 @@ function addDecant(id) {
       price: Number(d[size])
     };
   }
-
-  decantCart[key].quantity =
-    (decantCart[key].quantity || 0) + 1;
-
-  updateCount();
-  alert("Decant agregado al carrito.");
-}
 
   decantCart[key].quantity =
     (decantCart[key].quantity || 0) + 1;
