@@ -36,8 +36,18 @@ label{display:block;color:#ddd;margin-top:8px}.muted{color:#aaa;font-size:13px}.
 <input type="hidden" id="productId">
 <label>Nombre del producto</label><input id="productName" required placeholder="Ej. Odyssey Mega">
 <label>Marca</label><input id="productBrand" placeholder="Ej. Armaf">
+  <label>Disponibilidad</label>
+<select id="decantAvailable">
+  <option value="true">Disponible</option>
+  <option value="false">Agotado</option>
+</select>
 <label>CategorÃ­a</label><select id="productCategory"><option>Perfumes</option><option>Otros</option></select>
 <label>Precio (MXN)</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="Ej. 900">
+  <label>Disponibilidad</label>
+<select id="productAvailable">
+  <option value="true">Disponible</option>
+  <option value="false">Agotado</option>
+</select>
 <label>FotografÃ­a</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp">
 <p class="muted" id="productPhotoHelp">Si no seleccionas fotografÃ­a, se conserva la actual al editar.</p>
 <button class="primary" id="saveProductButton">Guardar perfume</button><button class="secondary" id="cancelProductButton" type="button">Cancelar</button>
