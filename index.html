@@ -213,6 +213,7 @@ const cartitems = document.getElementById("cartitems");
 // CARGAR PRODUCTOS DESDE SUPABASE
 // =====================================
 
+
 async function loadProducts() {
   productsEl.innerHTML = "<p>Cargando catálogo...</p>";
 
@@ -231,24 +232,11 @@ async function loadProducts() {
   }
 
   products = (data || []).map(p => {
-  const imageUrl = p.image_path
-    ? db.storage
-        .from(BUCKET_NAME)
-        .getPublicUrl(p.image_path).data.publicUrl
-    : "";
-
-  return {
-    id: p.id,
-    name: p.name,
-    brand: p.brand || "",
-    cat: p.category,
-    price: p.price,
-    image: imageUrl,
-    available: p.available !== false
-  };
-});
-
-render();
+    const imageUrl = p.image_path
+      ? db.storage
+          .from(BUCKET_NAME)
+          .getPublicUrl(p.image_path).data.publicUrl
+      : "";
 
     return {
       id: p.id,
@@ -256,12 +244,14 @@ render();
       brand: p.brand || "",
       cat: p.category,
       price: p.price,
-      image: imageUrl
+      image: imageUrl,
+      available: p.available !== false
     };
   });
 
   render();
 }
+
 // =====================================
 // CARGAR DECANTS DESDE SUPABASE
 // =====================================
