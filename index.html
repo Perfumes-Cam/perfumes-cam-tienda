@@ -239,44 +239,57 @@ const cartitems = document.getElementById("cartitems");
 // =====================================
 
 
+
 async function loadProducts() {
-  productsEl.innerHTML = "<p>Cargando catálogo...</p>";
+  const results = document.getElementById("results");
 
-  const { data, error } = await db
-    .from("products")
-    .select("*")
-    .eq("active", true)
-    .order("name", { ascending: true });
+  results.textContent = "Cargando productos...";
 
-  if (error) {
+  productsMenEl.innerHTML = "<p>Cargando...</p>";
+  productsWomenEl.innerHTML = "<p>Cargando...</p>";
+  productsUnisexEl.innerHTML = "<p>Cargando...</p>";
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select("*")
+      .eq("active", true)
+      .order("name", { ascending: true });
+
+    if (error) throw error;
+
+    products = (data || []).map(p => {
+      const imageUrl = p.image_path
+        ? db.storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(p.image_path).data.publicUrl
+        : "";
+
+      return {
+        id: p.id,
+        name: p.name || "Producto sin nombre",
+        brand: p.brand || "",
+        cat: p.category || "Perfumes",
+        gender: p.gender || "Unisex",
+        price: p.price,
+        image: imageUrl,
+        available: p.available !== false
+      };
+    });
+
+    render();
+
+  } catch (error) {
     console.error("Error cargando productos:", error);
-    document.getElementById("results").textContent =
-      "No fue posible cargar el catálogo. Intenta actualizar la página.";
-    productsEl.innerHTML = "";
-    return;
+
+    results.textContent = "Error al cargar los productos.";
+
+    productsMenEl.innerHTML = "";
+    productsWomenEl.innerHTML = "";
+    productsUnisexEl.innerHTML = "";
   }
-
-  products = (data || []).map(p => {
-    const imageUrl = p.image_path
-      ? db.storage
-          .from(BUCKET_NAME)
-          .getPublicUrl(p.image_path).data.publicUrl
-      : "";
-
-    return {
-  id: p.id,
-  name: p.name,
-  brand: p.brand || "",
-  cat: p.category,
-  gender: p.gender || "Unisex",
-  price: p.price,
-  image: imageUrl,
-  available: p.available !== false
-};
-  });
-
-  render();
 }
+
 
 // =====================================
 // CARGAR DECANTS DESDE SUPABASE
