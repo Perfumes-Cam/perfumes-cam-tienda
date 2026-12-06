@@ -525,14 +525,26 @@ function updateCount() {
   count.textContent = perfumesCount + decantsCount;
 }
 
+
 function openCart() {
-  overlay.classList.add("show");
+  const modal = document.getElementById("overlay");
+
   showCart();
+
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
 function closeCart() {
-  overlay.classList.remove("show");
+  const modal = document.getElementById("overlay");
+
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
 }
+
+window.openCart = openCart;
+window.closeCart = closeCart;
+
 
 function showCart() {
   const perfumeItems = products
@@ -711,6 +723,21 @@ loadDecants();
   });
 })();
 
+ window.openCart = function() {
+  const modal = document.getElementById("overlay");
+  modal.style.display = "flex";
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+  showCart();
+};
+
+window.closeCart = function() {
+  const modal = document.getElementById("overlay");
+  modal.style.display = "none";
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
+};
+ 
 </script>
 </body>
 </html>
