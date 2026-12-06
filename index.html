@@ -9,190 +9,609 @@
 <title>Perfumes Cam | Tienda en línea</title>
 
 <style>
-:root{--bg:#0c0c0d;--card:#181819;--gold:#c9a45c;--text:#f5f1e9;--muted:#aaa}
+:root{
+  --bg:#0c0c0d;
+  --card:#181819;
+  --gold:#c9a45c;
+  --text:#f5f1e9;
+  --muted:#aaa;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{text-align:center;padding:38px 18px 30px;background:radial-gradient(ellipse at top,#302719,#111 65%)}
-.logo{font:clamp(35px,8vw,58px) Georgia,serif;letter-spacing:4px;color:var(--gold);margin:0}
-header p{font-size:11px;letter-spacing:3px;margin:12px 0 0}
-.hero{text-align:center;padding:34px 20px 26px;max-width:760px;margin:auto}
-h1,h2{font-family:Georgia,serif;font-weight:400}
-h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
-.hero p{color:var(--muted);line-height:1.6}
-main{max-width:1150px;margin:auto;padding:0 18px 70px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-input,select,textarea{background:#19191b;border:1px solid #393638;color:white;padding:12px;border-radius:4px}
-#search{flex:1;min-width:200px}
-h2{color:var(--gold);font-size:27px;margin:24px 0 15px}
-.results{font-size:12px;color:var(--muted);margin:-5px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:13px}
-.card{background:var(--card);border:1px solid #343234;border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
-.photo{height:150px;display:grid;place-items:center;text-align:center;padding:12px;color:#b9aa8e;background:linear-gradient(145deg,#292629,#111);font:17px Georgia,serif;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:contain}
-.info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cat{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
-.name{font-weight:bold;font-size:14px;line-height:1.35}
-.brand{font-size:12px;color:var(--muted)}
-.price{color:var(--gold);font-weight:bold;font-size:13px}
- .availability {
-  display: inline-block;
-  width: fit-content;
-  padding: 5px 9px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: .7px;
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 
-.availability.available {
-  background: #173d29;
-  color: #72df9b;
+header{
+  text-align:center;
+  padding:38px 18px 30px;
+  background:radial-gradient(ellipse at top,#302719,#111 65%);
 }
 
-.availability.soldout {
-  background: #571d1d;
-  color: #ff8585;
+.logo{
+  font:clamp(35px,8vw,58px) Georgia,serif;
+  letter-spacing:4px;
+  color:var(--gold);
+  margin:0;
 }
 
-.card button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-  border-color: #777;
-  color: #aaa;
+header p{
+  font-size:11px;
+  letter-spacing:3px;
+  margin:12px 0 0;
 }
-.card button{margin-top:auto;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px;cursor:pointer;border-radius:3px}
-.card button:active{background:var(--gold);color:#111}
-.notice{border:1px solid #393638;padding:14px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:25px}
-.cart-float{position:fixed;right:15px;bottom:15px;background:var(--gold);color:#17130d;border:0;border-radius:4px;padding:14px 18px;font-weight:bold;z-index:5}
-.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:14px}
-.overlay.show{display:flex}
-.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#19191b;border:1px solid var(--gold);padding:19px;border-radius:5px}
-.modalhead{display:flex;justify-content:space-between;align-items:center}
-.modal h3{font:25px Georgia,serif;color:var(--gold);margin:0}
-.close{background:none;border:0;color:white;font-size:26px}
-.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #383638;font-size:14px}
-.qty{display:flex;gap:8px;align-items:center}
-.qty button{background:#29292b;border:1px solid #555;color:white;padding:3px 9px}
-.form{display:grid;gap:9px;margin-top:15px}
-.form input,.form textarea{width:100%}
-.form textarea{min-height:65px}
-.send{width:100%;margin-top:14px;padding:13px;background:var(--gold);border:0;font-weight:bold}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:12px;border-top:1px solid #333}
+
+.hero{
+  text-align:center;
+  padding:30px 20px 20px;
+  max-width:760px;
+  margin:auto;
+}
+
+h1,h2{
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.hero h1{
+  font-size:clamp(27px,5vw,42px);
+  margin:0 0 10px;
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+main{
+  max-width:1150px;
+  margin:auto;
+  padding:0 18px 70px;
+}
+
+h2{
+  color:var(--gold);
+  font-size:27px;
+  margin:24px 0 15px;
+}
+
+.results{
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0 18px;
+  line-height:1.6;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+input,select,textarea{
+  background:#19191b;
+  border:1px solid #393638;
+  color:white;
+  padding:12px;
+  border-radius:4px;
+}
+
+#search{
+  flex:1;
+  min-width:200px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:13px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid #343234;
+  border-radius:5px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.photo{
+  height:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  color:#b9aa8e;
+  background:linear-gradient(145deg,#292629,#111);
+  font:17px Georgia,serif;
+  overflow:hidden;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  cursor:zoom-in;
+  background:#fff;
+}
+
+.info{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+}
+
+.cat{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.name{
+  font-weight:bold;
+  font-size:14px;
+  line-height:1.35;
+}
+
+.brand{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.price{
+  color:var(--gold);
+  font-weight:bold;
+  font-size:13px;
+}
+
+.availability{
+  display:inline-block;
+  width:fit-content;
+  padding:5px 9px;
+  border-radius:4px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.7px;
+}
+
+.availability.available{
+  background:#173d29;
+  color:#72df9b;
+}
+
+.availability.soldout{
+  background:#571d1d;
+  color:#ff8585;
+}
+
+.card button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  border-color:#777;
+  color:#aaa;
+}
+
+.card button{
+  margin-top:auto;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:10px;
+  cursor:pointer;
+  border-radius:3px;
+}
+
+.card button:active{
+  background:var(--gold);
+  color:#111;
+}
+
+/* MENÚ PRINCIPAL */
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin:20px 0 30px;
+}
+
+.menu-card{
+  position:relative;
+  min-height:250px;
+  overflow:hidden;
+  padding:0;
+  border:1px solid var(--gold);
+  border-radius:6px;
+  background:var(--card);
+  color:white;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  text-align:left;
+}
+
+.menu-card img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.58;
+  transition:transform .3s;
+}
+
+.menu-card:hover img{
+  transform:scale(1.06);
+}
+
+.menu-card::after{
+  content:"";
+  position:absolute;
+  inset:35% 0 0;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+
+.menu-card span,
+.menu-card small{
+  position:relative;
+  z-index:1;
+  padding-left:14px;
+  padding-right:14px;
+}
+
+.menu-card span{
+  font-weight:bold;
+  color:var(--gold);
+  font-size:16px;
+  padding-bottom:7px;
+  letter-spacing:.5px;
+}
+
+.menu-card small{
+  color:white;
+  font-size:12px;
+  line-height:1.5;
+  padding-bottom:16px;
+}
+
+/* BOTÓN REGRESAR */
+
+.back-button{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:11px 16px;
+  margin:15px 0 5px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* AVISO */
+
+.notice{
+  border:1px solid #393638;
+  padding:14px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-top:25px;
+}
+
+/* CARRITO */
+
+.cart-float{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  background:var(--gold);
+  color:#17130d;
+  border:0;
+  border-radius:4px;
+  padding:14px 18px;
+  font-weight:bold;
+  z-index:5;
+  cursor:pointer;
+}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.modal{
+  width:min(520px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#19191b;
+  border:1px solid var(--gold);
+  padding:19px;
+  border-radius:5px;
+}
+
+.modalhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.modal h3{
+  font:25px Georgia,serif;
+  color:var(--gold);
+  margin:0;
+}
+
+.close{
+  background:none;
+  border:0;
+  color:white;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #383638;
+  font-size:14px;
+}
+
+.qty{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.qty button{
+  background:#29292b;
+  border:1px solid #555;
+  color:white;
+  padding:3px 9px;
+  cursor:pointer;
+}
+
+.form{
+  display:grid;
+  gap:9px;
+  margin-top:15px;
+}
+
+.form input,.form textarea{
+  width:100%;
+}
+
+.form textarea{
+  min-height:65px;
+}
+
+.send{
+  width:100%;
+  margin-top:14px;
+  padding:13px;
+  background:var(--gold);
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:24px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid #333;
+}
+
 @media(max-width:480px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.photo{height:125px}
-.info{padding:9px}
-.name{font-size:13px}
-}
- 
-/* Fotografías completas del catálogo */
-.photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
+  .menu-grid{
+    gap:10px;
+  }
 
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain !important;
-  object-position: center;
-  cursor: zoom-in;
-  background: #fff;
+  .menu-card{
+    min-height:190px;
+  }
+
+  .menu-card span{
+    font-size:12px;
+    padding-left:9px;
+    padding-right:9px;
+  }
+
+  .menu-card small{
+    font-size:10px;
+    padding-left:9px;
+    padding-right:9px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .photo{
+    height:125px;
+  }
+
+  .info{
+    padding:9px;
+  }
+
+  .name{
+    font-size:13px;
+  }
 }
- 
 </style>
 </head>
 
 <body>
 
 <header>
-<h1 class="logo">PERFUMES CAM</h1>
-<p>FRAGANCIAS · DECANTS · ESTILO</p>
+  <h1 class="logo">PERFUMES CAM</h1>
+  <p>FRAGANCIAS · DECANTS · ESTILO</p>
 </header>
 
 <section class="hero">
-<h1>Encuentra tu próxima fragancia</h1>
-<p>Explora nuestro catálogo, agrega tus favoritos al carrito y envía tu pedido directamente por WhatsApp.</p>
+  <h1>Encuentra tu próxima fragancia</h1>
+  <p>Descubre nuestra colección y encuentra el aroma perfecto para ti.</p>
 </section>
 
 <main id="catalogo">
-<h2>Nuestro catálogo</h2>
 
-<div class="controls">
-  <input id="search" type="search" placeholder="Buscar perfume o marca…">
+  <!-- MENÚ PRINCIPAL -->
+  <div id="home-menu">
+    <h2>Explora nuestras colecciones</h2>
 
-  <select id="gender">
-    <option value="Todos">Todos los géneros</option>
-    <option value="Hombre">Hombre</option>
-    <option value="Mujer">Mujer</option>
-    <option value="Unisex">Unisex</option>
-  </select>
+    <div class="menu-grid">
 
-  <select id="category">
-    <option value="Todos">Todas las categorías</option>
-    <option>Perfumes</option>
-    <option>Otros</option>
-  </select>
-</div>
+      <button class="menu-card" onclick="openSection('Hombre')">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700" alt="Perfumes de hombre">
+        <span>PERFUMES DE HOMBRE</span>
+        <small>Descubre la colección masculina</small>
+      </button>
 
-<div class="results" id="results">Cargando productos...</div>
-<section id="men-section">
-  <h2>Perfumes para hombre</h2>
-  <div id="products-men" class="grid"></div>
-</section>
+      <button class="menu-card" onclick="openSection('Mujer')">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=700" alt="Perfumes de mujer">
+        <span>PERFUMES DE MUJER</span>
+        <small>Descubre la colección femenina</small>
+      </button>
 
-<section id="women-section">
-  <h2>Perfumes para mujer</h2>
-  <div id="products-women" class="grid"></div>
-</section>
+      <button class="menu-card" onclick="openSection('Unisex')">
+        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700" alt="Perfumes unisex">
+        <span>PERFUMES UNISEX</span>
+        <small>Fragancias para todos</small>
+      </button>
 
-<section id="unisex-section">
-  <h2>Perfumes unisex</h2>
-  <div id="products-unisex" class="grid"></div>
-</section>
-<section id="decants-section">
-  <h2>Decants</h2>
-  <p class="results">Elige tu fragancia y el tamaño que deseas.</p>
-  <div id="decants" class="grid">
-    <p>Cargando decants...</p>
+      <button class="menu-card" onclick="openSection('Decants')">
+        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=700" alt="Decants de perfumes">
+        <span>DECANTS</span>
+        <small>Prueba tus fragancias favoritas en tamaños pequeños</small>
+      </button>
+
+    </div>
   </div>
-</section>
-<div class="notice">
-Los precios mostrados corresponden a nuestro catálogo.
-La disponibilidad y el envío se confirman por WhatsApp.
-</div>
+
+  <!-- CATÁLOGO DE PERFUMES -->
+  <div id="catalog-view" style="display:none">
+
+    <button class="back-button" onclick="goHome()">← Volver al menú</button>
+
+    <h2 id="section-title">Perfumes</h2>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Buscar perfume o marca…">
+
+      <select id="gender">
+        <option value="Todos">Todos los géneros</option>
+        <option value="Hombre">Hombre</option>
+        <option value="Mujer">Mujer</option>
+        <option value="Unisex">Unisex</option>
+      </select>
+
+      <select id="category">
+        <option value="Todos">Todas las categorías</option>
+        <option>Perfumes</option>
+        <option>Otros</option>
+      </select>
+    </div>
+
+    <div class="results" id="results">Cargando productos...</div>
+
+    <section id="men-section">
+      <div id="products-men" class="grid"></div>
+    </section>
+
+    <section id="women-section">
+      <div id="products-women" class="grid"></div>
+    </section>
+
+    <section id="unisex-section">
+      <div id="products-unisex" class="grid"></div>
+    </section>
+
+  </div>
+
+  <!-- CATÁLOGO DE DECANTS -->
+  <div id="decants-view" style="display:none">
+
+    <button class="back-button" onclick="goHome()">← Volver al menú</button>
+
+    <h2>Decants</h2>
+
+    <p class="results">
+      ¿Quieres probar un perfume antes de comprar su presentación completa?
+      Elige tu fragancia favorita en una presentación pequeña de 3 ml,
+      5 ml o 10 ml.
+    </p>
+
+    <div id="decants" class="grid">
+      <p>Cargando decants...</p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    Los precios mostrados corresponden a nuestro catálogo.
+    La disponibilidad y el envío se confirman por WhatsApp.
+  </div>
+
 </main>
 
 <button class="cart-float" onclick="openCart()">
-🛒 Carrito (<span id="count">0</span>)
+  🛒 Carrito (<span id="count">0</span>)
 </button>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
-<div class="modal">
-<div class="modalhead">
-<h3>Tu pedido</h3>
-<button class="close" onclick="closeCart()">×</button>
-</div>
 
-<div id="cartitems"></div>
+  <div class="modal">
 
-<div class="form">
-<input id="customer" placeholder="Tu nombre">
-<input id="city" placeholder="Ciudad o zona de entrega">
-<textarea id="notes" placeholder="Comentarios (opcional)"></textarea>
-</div>
+    <div class="modalhead">
+      <h3>Tu pedido</h3>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
 
-<button class="send" onclick="sendOrder()">ENVIAR PEDIDO POR WHATSAPP</button>
-</div>
+    <div id="cartitems"></div>
+
+    <div class="form">
+      <input id="customer" placeholder="Tu nombre">
+      <input id="city" placeholder="Ciudad o zona de entrega">
+      <textarea id="notes" placeholder="Comentarios (opcional)"></textarea>
+    </div>
+
+    <button class="send" onclick="sendOrder()">
+      ENVIAR PEDIDO POR WHATSAPP
+    </button>
+
+  </div>
 </div>
 
 <footer>
-© <span id="year"></span> Perfumes Cam · Pedidos: WhatsApp 648 124 3406
+  © <span id="year"></span> Perfumes Cam · Pedidos: WhatsApp 648 124 3406
 </footer>
 
-<!-- Biblioteca de Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -208,8 +627,7 @@ const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-console.log("SUPABASE:", window.supabase);
-console.log("CLIENTE:", db);
+
 // =====================================
 // VARIABLES DE LA TIENDA
 // =====================================
@@ -217,6 +635,7 @@ console.log("CLIENTE:", db);
 let products = [];
 let decants = [];
 let cart = {};
+let decantCart = {};
 
 const price = p =>
   p.price == null
@@ -235,12 +654,55 @@ const overlay = document.getElementById("overlay");
 const cartitems = document.getElementById("cartitems");
 
 // =====================================
+// NAVEGACIÓN DEL MENÚ
+// =====================================
+
+function openSection(section) {
+
+  document.getElementById("home-menu").style.display = "none";
+  document.getElementById("catalog-view").style.display = "none";
+  document.getElementById("decants-view").style.display = "none";
+
+  if (section === "Decants") {
+    document.getElementById("decants-view").style.display = "block";
+    return;
+  }
+
+  document.getElementById("catalog-view").style.display = "block";
+
+  gender.value = section;
+  search.value = "";
+  category.value = "Todos";
+
+  document.getElementById("section-title").textContent =
+    "Perfumes de " + section.toLowerCase();
+
+  render();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome() {
+
+  document.getElementById("home-menu").style.display = "block";
+  document.getElementById("catalog-view").style.display = "none";
+  document.getElementById("decants-view").style.display = "none";
+
+  search.value = "";
+  gender.value = "Todos";
+  category.value = "Todos";
+
+  render();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// =====================================
 // CARGAR PRODUCTOS DESDE SUPABASE
 // =====================================
 
-
-
 async function loadProducts() {
+
   const results = document.getElementById("results");
 
   results.textContent = "Cargando productos...";
@@ -250,6 +712,7 @@ async function loadProducts() {
   productsUnisexEl.innerHTML = "<p>Cargando...</p>";
 
   try {
+
     const { data, error } = await db
       .from("products")
       .select("*")
@@ -259,6 +722,7 @@ async function loadProducts() {
     if (error) throw error;
 
     products = (data || []).map(p => {
+
       const imageUrl = p.image_path
         ? db.storage
             .from(BUCKET_NAME)
@@ -275,11 +739,13 @@ async function loadProducts() {
         image: imageUrl,
         available: p.available !== false
       };
+
     });
 
     render();
 
   } catch (error) {
+
     console.error("Error cargando productos:", error);
 
     results.textContent = "Error al cargar los productos.";
@@ -287,15 +753,16 @@ async function loadProducts() {
     productsMenEl.innerHTML = "";
     productsWomenEl.innerHTML = "";
     productsUnisexEl.innerHTML = "";
+
   }
 }
-
 
 // =====================================
 // CARGAR DECANTS DESDE SUPABASE
 // =====================================
 
 async function loadDecants() {
+
   const decantsEl = document.getElementById("decants");
 
   const { data, error } = await db
@@ -313,12 +780,29 @@ async function loadDecants() {
   decants = data || [];
   renderDecants();
 }
+
+// =====================================
+// SEGURIDAD DE TEXTO HTML
+// =====================================
+
+function escapeHtml(s) {
+
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+
+}
+
 // =====================================
 // MOSTRAR PRODUCTOS
 // =====================================
 
-
 function render() {
+
   const q = search.value.trim().toLocaleLowerCase("es-MX");
   const g = gender.value;
   const c = category.value;
@@ -336,6 +820,7 @@ function render() {
     `${list.length} productos encontrados`;
 
   function showGroup(container, group) {
+
     const sorted = group.sort((a, b) =>
       (a.brand || "Sin marca").localeCompare(
         b.brand || "Sin marca", "es-MX"
@@ -343,7 +828,9 @@ function render() {
     );
 
     container.innerHTML = sorted.map(p => `
+
       <article class="card">
+
         <div class="photo">
           ${
             p.image
@@ -353,6 +840,7 @@ function render() {
         </div>
 
         <div class="info">
+
           <div class="cat">${escapeHtml(p.cat || "Perfume")}</div>
           <div class="name">${escapeHtml(p.name)}</div>
           <div class="brand">${escapeHtml(p.brand)}</div>
@@ -362,12 +850,16 @@ function render() {
             ${p.available ? "DISPONIBLE" : "AGOTADO"}
           </span>
 
-          <button onclick="add(${p.id})" ${p.available ? "" : "disabled"}>
+          <button onclick="add('${String(p.id).replace(/'/g, "\\'")}')" ${p.available ? "" : "disabled"}>
             ${p.available ? "Agregar al carrito" : "Agotado"}
           </button>
+
         </div>
+
       </article>
+
     `).join("") || "<p>No se encontraron productos.</p>";
+
   }
 
   const men = list.filter(p => p.gender === "Hombre");
@@ -386,24 +878,25 @@ function render() {
 
   document.getElementById("unisex-section").style.display =
     g === "Todos" || g === "Unisex" ? "" : "none";
+
 }
- 
+
 // =====================================
 // MOSTRAR DECANTS
 // =====================================
 
-
-
 function renderDecants() {
+
   const decantsEl = document.getElementById("decants");
 
   const sortedDecants = [...decants].sort((a, b) =>
-  (a.brand || "Sin marca").localeCompare(
-    b.brand || "Sin marca", "es-MX"
-  ) || a.name.localeCompare(b.name, "es-MX")
-);
+    (a.brand || "Sin marca").localeCompare(
+      b.brand || "Sin marca", "es-MX"
+    ) || a.name.localeCompare(b.name, "es-MX")
+  );
 
-decantsEl.innerHTML = sortedDecants.map(d => {
+  decantsEl.innerHTML = sortedDecants.map(d => {
+
     const photoUrl = d.image_path
       ? db.storage.from("productos").getPublicUrl(d.image_path).data.publicUrl
       : "";
@@ -411,16 +904,18 @@ decantsEl.innerHTML = sortedDecants.map(d => {
     const available = d.available !== false;
 
     return `
+
       <article class="card">
+
         <div class="photo">
           ${photoUrl
-            ? `<img src="${escapeHtml(photoUrl)}"
-                    alt="${escapeHtml(d.name)}">`
+            ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(d.name)}">`
             : `DECANTS<br><small>Perfumes Cam</small>`
           }
         </div>
 
         <div class="info">
+
           <div class="cat">DECANT</div>
           <div class="name">${escapeHtml(d.name)}</div>
           <div class="brand">${escapeHtml(d.brand || "")}</div>
@@ -436,41 +931,27 @@ decantsEl.innerHTML = sortedDecants.map(d => {
             <option value="price_10ml_premium">10 ml Premium - $${d.price_10ml_premium}</option>
           </select>
 
-          <button
-            onclick="addDecant(${d.id})"
-            ${available ? "" : "disabled"}
-          >
+          <button onclick="addDecant('${String(d.id).replace(/'/g, "\\'")}')" ${available ? "" : "disabled"}>
             ${available ? "Agregar al carrito" : "Agotado"}
           </button>
+
         </div>
+
       </article>
+
     `;
+
   }).join("") || "<p>No hay decants disponibles.</p>";
-}
 
-
-// =====================================
-// SEGURIDAD DE TEXTO HTML
-// =====================================
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
 }
 
 // =====================================
 // CARRITO DE COMPRAS
 // =====================================
 
-let decantCart = {};
-
 function add(id) {
-  const p = products.find(x => x.id === id);
+
+  const p = products.find(x => String(x.id) === String(id));
 
   if (!p || !p.available) {
     alert("Este perfume está agotado.");
@@ -479,10 +960,12 @@ function add(id) {
 
   cart[id] = (cart[id] || 0) + 1;
   updateCount();
+
 }
 
 function addDecant(id) {
-  const d = decants.find(x => x.id === id);
+
+  const d = decants.find(x => String(x.id) === String(id));
 
   if (!d || d.available === false) {
     alert("Este decant está agotado.");
@@ -493,6 +976,7 @@ function addDecant(id) {
   const key = `${id}-${size}`;
 
   if (!decantCart[key]) {
+
     decantCart[key] = {
       id: d.id,
       name: d.name,
@@ -506,6 +990,7 @@ function addDecant(id) {
       }[size],
       price: Number(d[size])
     };
+
   }
 
   decantCart[key].quantity =
@@ -513,9 +998,11 @@ function addDecant(id) {
 
   updateCount();
   alert("Decant agregado al carrito.");
+
 }
 
 function updateCount() {
+
   const perfumesCount = Object.values(cart)
     .reduce((a, b) => a + b, 0);
 
@@ -523,67 +1010,89 @@ function updateCount() {
     .reduce((a, b) => a + b.quantity, 0);
 
   count.textContent = perfumesCount + decantsCount;
+
 }
 
-
 function openCart() {
+
   const modal = document.getElementById("overlay");
 
   showCart();
 
+  modal.style.display = "flex";
   modal.classList.add("show");
   document.body.style.overflow = "hidden";
+
 }
 
 function closeCart() {
+
   const modal = document.getElementById("overlay");
 
+  modal.style.display = "none";
   modal.classList.remove("show");
   document.body.style.overflow = "";
+
 }
 
 window.openCart = openCart;
 window.closeCart = closeCart;
 
+// =====================================
+// MOSTRAR CONTENIDO DEL CARRITO
+// =====================================
 
 function showCart() {
+
   const perfumeItems = products
     .filter(p => cart[p.id])
     .map(p => `
+
       <div class="item">
+
         <div>
           <b>${escapeHtml(p.name)}</b><br>
           <small>${price(p)}</small>
         </div>
+
         <div class="qty">
-          <button onclick="change(${p.id},-1)">−</button>
+          <button onclick="change('${String(p.id).replace(/'/g, "\\'")}',-1)">−</button>
           ${cart[p.id]}
-          <button onclick="change(${p.id},1)">+</button>
+          <button onclick="change('${String(p.id).replace(/'/g, "\\'")}',1)">+</button>
         </div>
+
       </div>
+
     `).join("");
 
   const decantItems = Object.entries(decantCart)
     .map(([key, d]) => `
+
       <div class="item">
+
         <div>
           <b>${escapeHtml(d.name)}</b><br>
           <small>${escapeHtml(d.sizeName)} — $${d.price} MXN</small>
         </div>
+
         <div class="qty">
           <button onclick="changeDecant('${key}',-1)">−</button>
           ${d.quantity}
           <button onclick="changeDecant('${key}',1)">+</button>
         </div>
+
       </div>
+
     `).join("");
 
   cartitems.innerHTML =
     perfumeItems + decantItems ||
     "<p>Tu carrito está vacío.</p>";
+
 }
 
 function changeDecant(key, amount) {
+
   if (!decantCart[key]) return;
 
   decantCart[key].quantity += amount;
@@ -594,17 +1103,24 @@ function changeDecant(key, amount) {
 
   updateCount();
   showCart();
+
 }
 
 function change(id, n) {
-  cart[id] = (cart[id] || 0) + n;
 
-  if (cart[id] <= 0) {
-    delete cart[id];
+  const key = Object.keys(cart).find(k => String(k) === String(id));
+
+  if (!key) return;
+
+  cart[key] = (cart[key] || 0) + n;
+
+  if (cart[key] <= 0) {
+    delete cart[key];
   }
 
   updateCount();
   showCart();
+
 }
 
 // =====================================
@@ -612,6 +1128,7 @@ function change(id, n) {
 // =====================================
 
 function sendOrder() {
+
   const chosen = products.filter(p => cart[p.id]);
   const chosenDecants = Object.values(decantCart);
 
@@ -644,10 +1161,11 @@ function sendOrder() {
     "https://wa.me/526481243406?text=" + encodeURIComponent(msg),
     "_blank"
   );
+
 }
 
 // =====================================
-// BUSCADOR Y CATEGORÍAS
+// BUSCADOR Y FILTROS
 // =====================================
 
 search.addEventListener("input", render);
@@ -664,11 +1182,16 @@ document.getElementById("year").textContent =
 loadProducts();
 loadDecants();
 
-/* Visor de fotografías ampliadas */
+// =====================================
+// VISOR DE FOTOGRAFÍAS AMPLIADAS
+// =====================================
+
 (function () {
+
   const viewer = document.createElement("div");
 
   viewer.id = "photoViewer";
+
   viewer.style.cssText = `
     display:none;
     position:fixed;
@@ -686,6 +1209,7 @@ loadDecants();
       style="position:absolute;top:15px;right:18px;
       font-size:30px;color:white;background:none;
       border:0;cursor:pointer;">×</button>
+
     <img id="viewerImage" alt="Fotografía ampliada"
       style="max-width:96vw;max-height:90vh;
       width:auto;height:auto;object-fit:contain;">
@@ -699,6 +1223,7 @@ loadDecants();
   }
 
   document.addEventListener("click", function(e) {
+
     const img = e.target.closest(".photo img");
 
     if (img) {
@@ -707,9 +1232,11 @@ loadDecants();
       viewer.style.display = "flex";
       document.body.style.overflow = "hidden";
     }
+
   });
 
   viewer.addEventListener("click", closeViewer);
+
   document.getElementById("closePhotoViewer")
     .addEventListener("click", closeViewer);
 
@@ -721,23 +1248,10 @@ loadDecants();
   document.addEventListener("keydown", function(e) {
     if (e.key === "Escape") closeViewer();
   });
+
 })();
 
- window.openCart = function() {
-  const modal = document.getElementById("overlay");
-  modal.style.display = "flex";
-  modal.classList.add("show");
-  document.body.style.overflow = "hidden";
-  showCart();
-};
-
-window.closeCart = function() {
-  const modal = document.getElementById("overlay");
-  modal.style.display = "none";
-  modal.classList.remove("show");
-  document.body.style.overflow = "";
-};
- 
 </script>
+
 </body>
 </html>
