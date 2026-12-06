@@ -121,17 +121,37 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px;border-t
 <h2>Nuestro catálogo</h2>
 
 <div class="controls">
-<input id="search" type="search" placeholder="Buscar producto o marca…">
-<select id="category">
-<option value="Todos">Todas las categorías</option>
-<option>Perfumes</option>
-<option>Decants</option>
-<option>Otros</option>
-</select>
+  <input id="search" type="search" placeholder="Buscar perfume o marca…">
+
+  <select id="gender">
+    <option value="Todos">Todos los géneros</option>
+    <option value="Hombre">Hombre</option>
+    <option value="Mujer">Mujer</option>
+    <option value="Unisex">Unisex</option>
+  </select>
+
+  <select id="category">
+    <option value="Todos">Todas las categorías</option>
+    <option>Perfumes</option>
+    <option>Otros</option>
+  </select>
 </div>
 
 <div class="results" id="results">Cargando productos...</div>
-<div id="products" class="grid"></div>
+<section id="men-section">
+  <h2>Perfumes para hombre</h2>
+  <div id="products-men" class="grid"></div>
+</section>
+
+<section id="women-section">
+  <h2>Perfumes para mujer</h2>
+  <div id="products-women" class="grid"></div>
+</section>
+
+<section id="unisex-section">
+  <h2>Perfumes unisex</h2>
+  <div id="products-unisex" class="grid"></div>
+</section>
 <section id="decants-section">
   <h2>Decants</h2>
   <p class="results">Elige tu fragancia y el tamaño que deseas.</p>
@@ -203,8 +223,12 @@ const price = p =>
     ? "Precio por consultar"
     : "$" + Number(p.price).toLocaleString("es-MX") + " MXN";
 
-const productsEl = document.getElementById("products");
+const productsMenEl = document.getElementById("products-men");
+const productsWomenEl = document.getElementById("products-women");
+const productsUnisexEl = document.getElementById("products-unisex");
+
 const search = document.getElementById("search");
+const gender = document.getElementById("gender");
 const category = document.getElementById("category");
 const count = document.getElementById("count");
 const overlay = document.getElementById("overlay");
@@ -240,14 +264,15 @@ async function loadProducts() {
       : "";
 
     return {
-      id: p.id,
-      name: p.name,
-      brand: p.brand || "",
-      cat: p.category,
-      price: p.price,
-      image: imageUrl,
-      available: p.available !== false
-    };
+  id: p.id,
+  name: p.name,
+  brand: p.brand || "",
+  cat: p.category,
+  gender: p.gender || "Unisex",
+  price: p.price,
+  image: imageUrl,
+  available: p.available !== false
+};
   });
 
   render();
@@ -282,50 +307,74 @@ async function loadDecants() {
 
 function render() {
   const q = search.value.trim().toLocaleLowerCase("es-MX");
+  const g = gender.value;
   const c = category.value;
 
   const list = products.filter(p =>
+    (g === "Todos" || p.gender === g) &&
     (c === "Todos" || p.cat === c) &&
     (
-      p.name.toLocaleLowerCase("es-MX").includes(q) ||
-      p.brand.toLocaleLowerCase("es-MX").includes(q)
+      (p.name || "").toLocaleLowerCase("es-MX").includes(q) ||
+      (p.brand || "").toLocaleLowerCase("es-MX").includes(q)
     )
   );
 
   document.getElementById("results").textContent =
     `${list.length} productos encontrados`;
 
-  productsEl.innerHTML = list.map(p => `
-    <article class="card">
-      <div class="photo">
-        ${
-          p.image
-            ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">`
-            : `PERFUMES CAM<br><small>Fotografía próximamente</small>`
-        }
-      </div>
+  function showGroup(container, group) {
+    const sorted = group.sort((a, b) =>
+      (a.brand || "Sin marca").localeCompare(
+        b.brand || "Sin marca", "es-MX"
+      ) || a.name.localeCompare(b.name, "es-MX")
+    );
 
-      <div class="info">
-        <div class="cat">${escapeHtml(p.cat)}</div>
-        <div class="name">${escapeHtml(p.name)}</div>
-        <div class="brand">${escapeHtml(p.brand)}</div>
-        <div class="price">${price(p)}</div>
+    container.innerHTML = sorted.map(p => `
+      <article class="card">
+        <div class="photo">
+          ${
+            p.image
+              ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">`
+              : `PERFUMES CAM<br><small>Fotografía próximamente</small>`
+          }
+        </div>
 
-        <span class="availability ${p.available ? "available" : "soldout"}">
-          ${p.available ? "DISPONIBLE" : "AGOTADO"}
-        </span>
+        <div class="info">
+          <div class="cat">${escapeHtml(p.cat || "Perfume")}</div>
+          <div class="name">${escapeHtml(p.name)}</div>
+          <div class="brand">${escapeHtml(p.brand)}</div>
+          <div class="price">${price(p)}</div>
 
-        <button
-          onclick="add(${p.id})"
-          ${p.available ? "" : "disabled"}
-        >
-          ${p.available ? "Agregar al carrito" : "Agotado"}
-        </button>
-      </div>
-    </article>
-  `).join("") || "<p>No se encontraron productos.</p>";
+          <span class="availability ${p.available ? "available" : "soldout"}">
+            ${p.available ? "DISPONIBLE" : "AGOTADO"}
+          </span>
+
+          <button onclick="add(${p.id})" ${p.available ? "" : "disabled"}>
+            ${p.available ? "Agregar al carrito" : "Agotado"}
+          </button>
+        </div>
+      </article>
+    `).join("") || "<p>No se encontraron productos.</p>";
+  }
+
+  const men = list.filter(p => p.gender === "Hombre");
+  const women = list.filter(p => p.gender === "Mujer");
+  const unisex = list.filter(p => p.gender === "Unisex");
+
+  showGroup(productsMenEl, men);
+  showGroup(productsWomenEl, women);
+  showGroup(productsUnisexEl, unisex);
+
+  document.getElementById("men-section").style.display =
+    g === "Todos" || g === "Hombre" ? "" : "none";
+
+  document.getElementById("women-section").style.display =
+    g === "Todos" || g === "Mujer" ? "" : "none";
+
+  document.getElementById("unisex-section").style.display =
+    g === "Todos" || g === "Unisex" ? "" : "none";
 }
-
+ 
 // =====================================
 // MOSTRAR DECANTS
 // =====================================
@@ -335,7 +384,13 @@ function render() {
 function renderDecants() {
   const decantsEl = document.getElementById("decants");
 
-  decantsEl.innerHTML = decants.map(d => {
+  const sortedDecants = [...decants].sort((a, b) =>
+  (a.brand || "Sin marca").localeCompare(
+    b.brand || "Sin marca", "es-MX"
+  ) || a.name.localeCompare(b.name, "es-MX")
+);
+
+decantsEl.innerHTML = sortedDecants.map(d => {
     const photoUrl = d.image_path
       ? db.storage.from("productos").getPublicUrl(d.image_path).data.publicUrl
       : "";
@@ -571,6 +626,7 @@ function sendOrder() {
 // =====================================
 
 search.addEventListener("input", render);
+gender.addEventListener("change", render);
 category.addEventListener("change", render);
 
 // =====================================
