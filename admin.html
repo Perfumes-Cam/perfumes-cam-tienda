@@ -77,6 +77,12 @@ label{display:block;color:#ddd;margin-top:8px}
 <input id="productBrand" placeholder="Ej. Armaf">
 <label for="productCategory">Categoría</label>
 <select id="productCategory"><option>Perfumes</option><option>Otros</option></select>
+<label for="productGender">Género</label>
+<select id="productGender">
+  <option value="Hombre">Hombre</option>
+  <option value="Mujer">Mujer</option>
+  <option value="Unisex" selected>Unisex</option>
+</select>
 <label for="productPrice">Precio (MXN)</label>
 <input id="productPrice" type="number" min="0" step="0.01" placeholder="Ej. 900">
 <label for="productAvailable">Disponibilidad</label>
@@ -207,7 +213,7 @@ function makeRow(record,type){
   const strong=document.createElement("strong");strong.textContent=record.name||"";
   const info=document.createElement("span");info.className="muted";
   if(type==="product"){
-    info.textContent=(record.brand||"Sin marca")+" · "+(record.category||"Sin categoría")+" · "+money(record.price)+" · "+(record.available===false?"Agotado":"Disponible");
+    info.textContent=(record.brand||"Sin marca")+" · "+(record.gender||"Unisex")+" · "+money(record.price)+" · "+(record.available===false?"Agotado":"Disponible");
   }else{
     info.textContent=(record.brand||"Sin marca")+" · 3 ml "+money(record.price_3ml)+" · 5 ml "+money(record.price_5ml)+" · 10 ml "+money(record.price_10ml)+" · Premium "+money(record.price_10ml_premium)+" · "+(record.available===false?"Agotado":"Disponible");
   }
@@ -237,6 +243,7 @@ function editProduct(id){
   const p=products.find(x=>Number(x.id)===Number(id));if(!p)return msg("No se encontró el perfume.");
   $("productId").value=p.id;$("productName").value=p.name||"";$("productBrand").value=p.brand||"";
   $("productCategory").value=p.category||"Perfumes";$("productAvailable").value=p.available===false?"false":"true";
+  $("productGender").value=p.gender||"Unisex";
   $("productPrice").value=p.price??"";$("productPhoto").value="";
   $("productFormTitle").textContent="Editar perfume";$("saveProductButton").textContent="Actualizar perfume";
   $("productPhotoHelp").textContent=p.image_path?"Tiene fotografía. Selecciona otra para reemplazarla.":"Este perfume no tiene fotografía.";
@@ -274,7 +281,9 @@ async function uploadPhoto(file,oldPath){
 async function saveProduct(event){
   event.preventDefault();
   const id=$("productId").value,name=$("productName").value.trim(),brand=$("productBrand").value.trim();
-  const category=$("productCategory").value,raw=$("productPrice").value.trim();
+  const category=$("productCategory").value;
+const gender=$("productGender").value;
+const raw=$("productPrice").value.trim();
   const price=raw===""?null:Number(raw),file=$("productPhoto").files[0];
   if(!name)return msg("Escribe el nombre del perfume.");
   if(price!==null&&(!Number.isFinite(price)||price<0))return msg("Precio no válido.");
@@ -284,7 +293,16 @@ async function saveProduct(event){
     if(id&&!old)throw new Error("No se encontró el perfume.");
     msg(file?"Subiendo fotografía...":"Guardando perfume...");
     const image_path=await uploadPhoto(file,old?.image_path);
-    const record={name,brand,category,price,image_path,available:$("productAvailable").value==="true",active:old?old.active:true};
+    const record={
+  name,
+  brand,
+  category,
+  gender,
+  price,
+  image_path,
+  available:$("productAvailable").value==="true",
+  active:old?old.active:true
+};
     const result=id
       ?await db.from("products").update(record).eq("id",Number(id)).select().single()
       :await db.from("products").insert(record).select().single();
